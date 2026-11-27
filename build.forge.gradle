@@ -1,0 +1,70 @@
+plugins {
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+apply from: rootProject.file('gradle/common.gradle')
+
+repositories {
+    maven { url = 'https://cursemaven.com' }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // миксины на Forge 1.20.1 ремапятся в SRG по refmap — его пишет annotation processor
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    // необязательные компаты — только при заданной координате; модовые зависимости ремапятся (mod*)
+    if (project.curios_dependency) modImplementation project.curios_dependency
+    if (project.diorama_dependency) {
+        modCompileOnly project.diorama_dependency
+        modRuntimeOnly project.diorama_dependency
+    }
+    if (project.twilight_forest_dependency) modRuntimeOnly project.twilight_forest_dependency
+}
+
+legacyForge {
+    version = project.forge_version
+
+    if (project.findProperty('parchment_mappings_version')) {
+        parchment {
+            mappingsVersion = project.parchment_mappings_version
+            minecraftVersion = project.parchment_minecraft_version
+        }
+    }
+
+    runs {
+        client {
+            client()
+            gameDirectory = rootProject.file('run-forge')
+        }
+
+        server {
+            server()
+            gameDirectory = rootProject.file('run-forge')
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        "${project.mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, "${project.mod_id}.refmap.json"
+    config "${project.mod_id}.mixins.json"
+    // @Pseudo-миксин на метки Diorama (без Diorama не применяется)
+    config "${project.mod_id}.forge.mixins.json"
+}
+
+// mixin {} подключает конфиги только к dev-запускам; Forge 1.20.1 в собранном моде читает их из манифеста
+jar {
+    manifest.attributes('MixinConfigs': "${project.mod_id}.mixins.json,${project.mod_id}.forge.mixins.json")
+}
+
+legacyForge.ideSyncTask tasks.named('generateModMetadata')

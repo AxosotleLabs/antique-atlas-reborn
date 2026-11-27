@@ -1,0 +1,13 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:grass"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:grass",
+			"#antique_atlas_reborn:grass_hills_low",
+			"#antique_atlas_reborn:grass_hills",
+			"#antique_atlas_reborn:grass_cliffs"
+		]
+	}
+}

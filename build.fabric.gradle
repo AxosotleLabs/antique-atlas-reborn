@@ -1,0 +1,69 @@
+// До 26.x игра обфусцирована: fabric-loom-remap, маппинги Mojang (+parchment) и mod*-конфигурации.
+// С 26.x — fabric-loom без remap и обычные implementation/compileOnly (свойство fabric_obfuscated=false).
+def obfuscated = project.findProperty('fabric_obfuscated') != 'false'
+apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+apply from: rootProject.file('gradle/common.gradle')
+
+repositories {
+    maven { url = 'https://maven.parchmentmc.org' }
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    // endec — библиотеки Accessories для dev-клиента: в его jar они jar-in-jar, Loom их не подхватывает
+    maven {
+        url = 'https://maven.wispforest.io/releases'
+        content { includeGroupByRegex 'io\\.wispforest.*' }
+    }
+    // Cardinal Components — для компиляции компата Trinkets 3.x (у них он jar-in-jar)
+    maven {
+        url = 'https://maven.ladysnake.org/releases'
+        content { includeGroup 'org.ladysnake.cardinal-components-api' }
+    }
+}
+
+def modImpl = obfuscated ? 'modImplementation' : 'implementation'
+def modCompile = obfuscated ? 'modCompileOnly' : 'compileOnly'
+def modRuntime = obfuscated ? 'modLocalRuntime' : 'runtimeOnly'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    if (obfuscated) {
+        mappings loom.layered {
+            officialMojangMappings()
+            if (project.findProperty('parchment_mappings_version')) {
+                parchment("org.parchmentmc.data:parchment-${project.parchment_minecraft_version}:${project.parchment_mappings_version}@zip")
+            }
+        }
+    }
+    add modImpl, "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    add modImpl, "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // необязательные компаты — только при заданной координате; только компиляция, в мод не входят
+    if (project.accessories_dependency) add modCompile, project.accessories_dependency
+    // Trinkets: координаты через запятую (сам мод + то, что нужно для компиляции его API)
+    project.findProperty('trinkets_dependency')?.split(',')?.each { if (!it.isBlank()) add modCompile, it.trim() }
+    if (project.diorama_dependency) add modCompile, project.diorama_dependency
+    if (project.findProperty('modmenu_dependency')) add modCompile, project.modmenu_dependency
+
+    // компаты и то, что им нужно для запуска, — в dev-клиент; в мод не входят
+    ['accessories_dependency', 'trinkets_dependency', 'diorama_dependency', 'modmenu_dependency', 'compat_runtime_dependencies'].each { key ->
+        project.findProperty(key)?.split(',')?.each { if (!it.isBlank()) add modRuntime, it.trim() }
+    }
+    // зависимости компатов ещё и в компиляцию: Loom ремапит компаты вместе с ними,
+    // иначе поля из их классов (Accessories через owo) остаются с intermediary-именами
+    project.findProperty('compat_runtime_dependencies')?.split(',')?.each { if (!it.isBlank()) add modCompile, it.trim() }
+}
+
+loom {
+    // refmap не нужен: на обфусцированных версиях loom сам переписывает цели миксинов на intermediary при remapJar
+    runs {
+        configureEach {
+            runDir = rootProject.file(project.minecraft_version == '1.21.1' ? 'run-fabric' : "run-fabric-${project.minecraft_version}").toString()
+            // Sodium 0.5 (dev-рантайм 1.20.1) не стартует на LWJGL новее 3.3.1, который Loom ставит на Mac
+            vmArg '-Dsodium.checks.issue2561=false'
+        }
+    }
+}

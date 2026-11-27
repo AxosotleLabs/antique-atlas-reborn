@@ -1,0 +1,17 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:flat"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:snow",
+			"#antique_atlas_reborn:tiered",
+			"#antique_atlas_reborn:caves",
+			"#antique_atlas_reborn:low_plateaus",
+			"#antique_atlas_reborn:cliffs",
+			"#antique_atlas_reborn:plateaus",
+			"#antique_atlas_reborn:mountains",
+			"#antique_atlas_reborn:small_land_structures"
+		]
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:mountains",
+			"antique_atlas_reborn:smooth_mountain_tiling"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:smooth_mountain_tiling"
+		]
+	}
+}

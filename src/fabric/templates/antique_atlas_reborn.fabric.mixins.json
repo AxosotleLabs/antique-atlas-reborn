@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.axolabs.antique_atlas_reborn.mixin.fabric",
+  "compatibilityLevel": "${mixin_compatibility}",
+  "client": [
+    "DioramaHudMixin",
+    "DioramaWaypointHudMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

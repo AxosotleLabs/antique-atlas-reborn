@@ -1,0 +1,11 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:sky"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:sky",
+			"#antique_atlas_reborn:floating_islands"
+		]
+	}
+}

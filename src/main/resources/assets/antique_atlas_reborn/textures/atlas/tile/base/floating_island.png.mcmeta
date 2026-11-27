@@ -1,0 +1,10 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:floating_islands"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:floating_islands"
+		]
+	}
+}

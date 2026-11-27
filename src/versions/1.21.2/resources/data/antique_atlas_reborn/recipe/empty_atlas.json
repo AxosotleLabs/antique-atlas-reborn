@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:writable_book",
+    "C": "minecraft:compass"
+  },
+  "pattern": [
+    "BC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "antique_atlas_reborn:empty_atlas"
+  }
+}

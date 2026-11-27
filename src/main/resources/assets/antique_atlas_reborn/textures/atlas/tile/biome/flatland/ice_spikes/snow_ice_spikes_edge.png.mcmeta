@@ -1,0 +1,5 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"parent": "antique_atlas_reborn:biome/flatland/ice_spikes/snow_ice_spikes_dense"
+	}
+}

@@ -1,0 +1,77 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+apply from: rootProject.file('gradle/common.gradle')
+
+repositories {
+    maven { url = 'https://cursemaven.com' }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // необязательные компаты — только при заданной координате в versions/<узел>/gradle.properties
+    if (project.curios_dependency) implementation project.curios_dependency
+
+    // Diorama: компиляция и запуск в dev, в мод не входит
+    if (project.diorama_dependency) {
+        compileOnly project.diorama_dependency
+        runtimeOnly project.diorama_dependency
+    }
+
+    // только для запуска в dev: проверка компата, в мод не входит
+    if (project.twilight_forest_dependency) runtimeOnly project.twilight_forest_dependency
+}
+
+neoForge {
+    version = project.neo_version
+
+    // parchment есть не для всех версий (для 26.x нет)
+    if (project.findProperty('parchment_mappings_version')) {
+        parchment {
+            mappingsVersion = project.parchment_mappings_version
+            minecraftVersion = project.parchment_minecraft_version
+        }
+    }
+
+    runs {
+        client {
+            client()
+            gameDirectory = rootProject.file(project.minecraft_version == '1.21.1' ? 'run' : "run-neoforge-${project.minecraft_version}")
+        }
+
+        server {
+            server()
+            gameDirectory = rootProject.file(project.minecraft_version == '1.21.1' ? 'run' : "run-neoforge-${project.minecraft_version}")
+            programArgument '--nogui'
+        }
+
+        // датаген только на узле с datagen=true; с 1.21.4 типа рана «data» нет (clientData/serverData),
+        // и IDEA при синхронизации падала на prepareDataRun остальных узлов
+        if (project.findProperty('datagen') == 'true') {
+            data {
+                data()
+                gameDirectory = rootProject.file(project.minecraft_version == '1.21.1' ? 'run' : "run-neoforge-${project.minecraft_version}")
+                programArguments.addAll '--mod', project.mod_id, '--all',
+                        '--output', rootProject.file('src/generated/resources/').absolutePath,
+                        '--existing', rootProject.file('src/main/resources/').absolutePath
+            }
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${project.mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+neoForge.ideSyncTask tasks.named('generateModMetadata')

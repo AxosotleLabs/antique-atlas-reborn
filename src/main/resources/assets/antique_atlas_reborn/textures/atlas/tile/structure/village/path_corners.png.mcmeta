@@ -1,0 +1,12 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"borderType": "inner",
+		"tags": [
+			"antique_atlas_reborn:village_path_accessible",
+			"antique_atlas_reborn:village_path"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:village_path"
+		]
+	}
+}

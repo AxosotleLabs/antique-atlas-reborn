@@ -1,0 +1,7 @@
+{
+	"textures": {
+		"path_straight_horizontal": "antique_atlas_reborn:structure/village/desert/path_horizontal",
+		"path_straight_vertical": "antique_atlas_reborn:structure/village/desert/path_vertical"
+	},
+	"priority": 1050
+}

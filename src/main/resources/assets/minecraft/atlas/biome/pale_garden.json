@@ -1,0 +1,6 @@
+{
+	"textures": {
+		"valley": "antique_atlas_reborn:biome/woodland/forest/pale/oak_dense",
+		"high": "antique_atlas_reborn:biome/woodland/forest/pale/oak_dense_hills"
+	}
+}

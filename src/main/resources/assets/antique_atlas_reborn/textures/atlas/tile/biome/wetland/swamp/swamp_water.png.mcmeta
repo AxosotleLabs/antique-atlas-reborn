@@ -1,0 +1,15 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:water",
+			"antique_atlas_reborn:swamp_water"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:water",
+			"#antique_atlas_reborn:ice",
+			"#antique_atlas_reborn:shore_water",
+			"#antique_atlas_reborn:swamp_water",
+			"#antique_atlas_reborn:swamp_hills"
+		]
+	}
+}

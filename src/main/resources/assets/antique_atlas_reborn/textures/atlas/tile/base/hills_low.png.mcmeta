@@ -1,0 +1,13 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:hills_low"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:hills_low",
+			"#antique_atlas_reborn:low_plateaus",
+			"#antique_atlas_reborn:plateaus",
+			"#antique_atlas_reborn:small_land_structures"
+		]
+	}
+}

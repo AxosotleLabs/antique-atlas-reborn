@@ -1,0 +1,129 @@
+// Общая часть сборки всех узлов Stonecutter: подключается из build.<лоадер>.gradle
+
+version = project.mod_version
+group = project.mod_group_id
+
+def root = rootProject.layout.projectDirectory
+def loader = project.loader
+def javaVersion = Integer.parseInt(project.java_version)
+
+base {
+    archivesName = "${project.mod_id}-${loader}-${project.minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaVersion
+    options.compilerArgs << '-Xmaxerrs' << '5000'
+}
+
+// классы других лоадеров (пакеты .../neoforge/, .../fabric/, .../forge/) не компилируются;
+// датаген — только на узле с datagen=true (его вывод общий для всех узлов)
+def loaders = ['neoforge', 'fabric', 'forge']
+def datagen = project.findProperty('datagen') == 'true'
+def diorama = !(project.findProperty('diorama_dependency') ?: '').isBlank()
+sourceSets.main.java {
+    loaders.findAll { it != loader }.each { exclude "**/${it}/**" }
+    if (!datagen) exclude '**/datagen/**'
+    // без Diorama на узле — заглушки вместо компата и акварели (src/stub/nodiorama)
+    // (исключаем только из основных исходников: у заглушек те же пути)
+    if (!diorama) {
+        exclude { e ->
+            def path = e.relativePath.pathString
+            !e.file.absolutePath.contains("${File.separator}stub${File.separator}") &&
+                    (path.contains('client/diorama/') || path.endsWith('compat/DioramaCompat.java'))
+        }
+    }
+    // компаты слота без мода на узле (вызовы закрыты константами Stonecutter curios / accessories / trinkets)
+    if ((project.findProperty('curios_dependency') ?: '').isBlank()) exclude '**/compat/CuriosCompat.java'
+    if ((project.findProperty('accessories_dependency') ?: '').isBlank()) exclude '**/compat/AccessoriesCompat.java'
+    if ((project.findProperty('trinkets_dependency') ?: '').isBlank()) exclude '**/compat/TrinketsCompat.java'
+    if ((project.findProperty('modmenu_dependency') ?: '').isBlank()) exclude '**/compat/ModMenuCompat.java'
+    // 3D-атлас на игроке в слоте аксессуара отложен: модель и текстура лежат в проекте, в сборку не входят
+    exclude '**/client/belt/**', '**/compat/CuriosClientCompat.java', '**/compat/AccessoriesClientCompat.java'
+}
+if (!diorama) sourceSets.main.java.srcDir root.dir('src/stub/nodiorama/java')
+// 1.20.1: бэкпорт сетевого API 1.20.5+ (StreamCodec, CustomPacketPayload)
+if (project.minecraft_version == '1.20.1') sourceSets.main.java.srcDir root.dir('src/stub/legacy120/java')
+
+// ресурсы: общие (src/main), версионные поверх датагена (src/versions/<набор>/resources, свойство resource_overlays),
+// вывод датагена NeoForge, ресурсы лоадера. При совпадении путей побеждает то, что подключено раньше.
+project.findProperty('resource_overlays')?.split(',')?.each { overlay ->
+    if (!overlay.isBlank()) sourceSets.main.resources.srcDir root.dir("src/versions/${overlay.trim()}/resources")
+}
+sourceSets.main.resources.srcDir root.dir('src/generated/resources')
+sourceSets.main.resources.srcDir root.dir("src/${loader}/resources")
+sourceSets.main.resources.exclude '.cache/**'
+if (!diorama) sourceSets.main.resources.exclude 'assets/*/shaders/core/diorama_*'
+// данные слота Trinkets — только где есть компат (иначе Trinkets дал бы слот, который атлас не учитывает);
+// иконка слота: Trinkets 3.x берёт текстуру textures/gui/slot/, 4.x — GUI-спрайт textures/gui/sprites/gui/slot/
+if ((project.findProperty('trinkets_dependency') ?: '').isBlank()) {
+    sourceSets.main.resources.exclude 'data/trinkets/**'
+    sourceSets.main.resources.exclude 'assets/*/textures/gui/sprites/gui/slot/**'
+}
+// шейдеры акварели: до 1.21.6 — core-шейдеры ShaderInstance (json + GLSL 150), с 1.21.6 — GLSL пайплайнов
+def mcParts = project.minecraft_version.tokenize('.').collect { it as int }
+def mcDiff = [mcParts, [1, 21, 6]].transpose().find { a, b -> a != b }
+def pipelines = mcDiff != null ? mcDiff[0] > mcDiff[1] : mcParts.size() >= 3
+if (pipelines) ['diorama_ink.*', 'diorama_blit.*'].each { sourceSets.main.resources.exclude "assets/*/shaders/core/$it" }
+else ['diorama_ink_pass.*', 'diorama_page.*'].each { sourceSets.main.resources.exclude "assets/*/shaders/core/$it" }
+// 1.20.1: датаген пишет папки 1.21+ в единственном числе, их заменяет оверлей со старыми (во множественном)
+if (project.minecraft_version == '1.20.1') {
+    ['recipe', 'loot_table', 'advancement', 'tags/item', 'tags/block'].each { sourceSets.main.resources.exclude "data/*/${it}/**" }
+}
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+
+jar {
+    from(root.file('CREDITS.md'))
+    from(root.file('LICENSE'))
+}
+
+def metadataProps = [
+        mod_id                 : project.mod_id,
+        mod_name               : project.mod_name,
+        mod_version            : project.mod_version,
+        mod_license            : project.mod_license,
+        mod_authors            : project.mod_authors,
+        mod_description        : project.mod_description,
+        mod_credits            : project.mod_credits,
+        minecraft_version      : project.minecraft_version,
+        minecraft_version_range: project.minecraft_version_range,
+        loader_version_range   : project.loader_version_range,
+        java_version           : project.java_version,
+        // contributors для fabric.mod.json — из того же списка, что credits в neoforge.mods.toml
+        mod_contributors_json  : groovy.json.JsonOutput.toJson(project.mod_credits.split(',')*.trim()),
+        // NeoForge 26.2+ считает logoFile устаревшим: квадратный логотип — iconFile
+        mod_logo_key           : project.findProperty('mod_logo_key') ?: 'logoFile',
+] + ['neo_version_range', 'forge_version_range', 'curios_version_range'].findAll { project.hasProperty(it) }.collectEntries { [(it): project.property(it)] }
+
+// миксины: уровень совместимости по Java узла (Mixin 0.8.5 у Forge 1.20.1 не знает JAVA_21), refmap — только где он нужен
+metadataProps += [
+        mixin_compatibility: javaVersion < 21 ? "JAVA_${javaVersion}" : 'JAVA_21',
+        mixin_refmap       : project.findProperty('mixin_refmap') ? "\n  \"refmap\": \"${project.mixin_refmap}\"," : '',
+        // точка входа Mod Menu (compat/ModMenuCompat) — только на узлах с modmenu_dependency
+        modmenu_entrypoint : project.findProperty('modmenu_dependency') ? ',\n    "modmenu": ["net.axolabs.antique_atlas_reborn.compat.ModMenuCompat"]' : '',
+        // мод слота атласа на Fabric обязателен: Accessories (до 1.21.1) или Trinkets (1.21.11+)
+        slot_depends       : project.findProperty('accessories_dependency') ? ',\n    "accessories": "*"'
+                : project.findProperty('trinkets_dependency') ? ',\n    "trinkets": "*"' : '',
+]
+
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    inputs.properties metadataProps
+    expand metadataProps
+    from root.dir('src/main/templates')
+    from root.dir("src/${loader}/templates")
+    into layout.buildDirectory.dir('generated/sources/modMetadata')
+}
+sourceSets.main.resources.srcDir generateModMetadata
+
+// готовые jar-ы всех узлов складываются в dist/
+def collectJar = tasks.register('collectJar', Copy) {
+    from(layout.buildDirectory.dir('libs')) {
+        include '*.jar'
+        exclude '*-sources.jar'
+    }
+    into root.dir('dist')
+}
+tasks.named('build') { finalizedBy collectJar }

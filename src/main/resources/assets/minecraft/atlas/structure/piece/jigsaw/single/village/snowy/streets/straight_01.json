@@ -1,0 +1,6 @@
+{
+	"textures": {
+		"path_straight_horizontal": "antique_atlas_reborn:structure/village/path_horizontal",
+		"path_straight_vertical": "antique_atlas_reborn:structure/village/path_vertical"
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:pale_oak_dense"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:pale_oak_dense",
+			"#antique_atlas_reborn:oak_dense"
+		]
+	}
+}

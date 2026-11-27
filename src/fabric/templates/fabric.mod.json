@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}\\n\\nThe atlas maps the land while you carry it: in your main hand, off hand or the atlas slot of Accessories or Trinkets. Biome tiles in the classic parchment-and-ink style, structures, a cave layer, dimension bookmarks, custom markers, a map table for copying and merging atlases and a HUD minimap.",
+  "authors": ["${mod_authors}"],
+  "contributors": ${mod_contributors_json},
+  "license": "${mod_license}",
+  "icon": "${mod_id}.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.axolabs.antique_atlas_reborn.platform.fabric.AntiqueAtlasRebornFabric"],
+    "client": ["net.axolabs.antique_atlas_reborn.platform.fabric.AntiqueAtlasRebornFabricClient"]${modmenu_entrypoint}
+  },
+  "mixins": [
+    "${mod_id}.mixins.json",
+    {
+      "config": "${mod_id}.fabric.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": "${loader_version_range}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version_range}",
+    "java": ">=${java_version}"${slot_depends}
+  },
+  "suggests": {
+    "diorama": "*",
+    "modmenu": "*"
+  }
+}

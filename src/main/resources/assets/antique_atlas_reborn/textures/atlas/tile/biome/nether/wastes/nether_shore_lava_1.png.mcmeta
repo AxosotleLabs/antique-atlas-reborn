@@ -1,0 +1,11 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"borderType": "inner",
+		"tags": [
+			"antique_atlas_reborn:shore_lava"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:lava"
+		]
+	}
+}

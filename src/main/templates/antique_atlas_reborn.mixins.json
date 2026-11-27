@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.axolabs.antique_atlas_reborn.mixin",
+  "compatibilityLevel": "${mixin_compatibility}",${mixin_refmap}
+  "mixins": [
+    "FeaturePoolElementAccessor",
+    "SinglePoolElementAccessor"
+  ],
+  "client": [
+    "ItemInHandRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

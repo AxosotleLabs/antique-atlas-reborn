@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "part=foot,facing=north": { "model": "antique_atlas_reborn:block/map_table_left",  "y": 180, "uvlock": false },
+    "part=head,facing=north": { "model": "antique_atlas_reborn:block/map_table_right", "y": 180, "uvlock": false },
+
+    "part=foot,facing=east":  { "model": "antique_atlas_reborn:block/map_table_left",  "y": 270, "uvlock": false },
+    "part=head,facing=east":  { "model": "antique_atlas_reborn:block/map_table_right", "y": 270, "uvlock": false },
+
+    "part=foot,facing=south": { "model": "antique_atlas_reborn:block/map_table_left",  "y": 0,   "uvlock": false },
+    "part=head,facing=south": { "model": "antique_atlas_reborn:block/map_table_right", "y": 0,   "uvlock": false },
+
+    "part=foot,facing=west":  { "model": "antique_atlas_reborn:block/map_table_left",  "y": 90,  "uvlock": false },
+    "part=head,facing=west":  { "model": "antique_atlas_reborn:block/map_table_right", "y": 90,  "uvlock": false }
+  }
+}

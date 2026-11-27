@@ -1,0 +1,20 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:snow"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:snow",
+			"#antique_atlas_reborn:snow_ice_spikes",
+			"#antique_atlas_reborn:snow_hills_low",
+			"#antique_atlas_reborn:snow_hills",
+			"#antique_atlas_reborn:snow_cliffs",
+			"#antique_atlas_reborn:ice",
+			"#antique_atlas_reborn:tiered",
+			"#antique_atlas_reborn:caves",
+			"#antique_atlas_reborn:low_plateaus",
+			"#antique_atlas_reborn:plateaus",
+			"#antique_atlas_reborn:small_land_structures"
+		]
+	}
+}

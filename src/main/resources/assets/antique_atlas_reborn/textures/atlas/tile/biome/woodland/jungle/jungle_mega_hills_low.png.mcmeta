@@ -1,0 +1,8 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"parent": "antique_atlas_reborn:biome/woodland/jungle/jungle_mega",
+		"tags": [
+			"antique_atlas_reborn:hills_low"
+		]
+	}
+}

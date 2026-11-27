@@ -1,0 +1,48 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+logoFile = "antique_atlas_reborn.png"
+credits = "${mod_credits}"
+description = '''
+A hand-drawn atlas of your world, reborn for Forge ${minecraft_version}.
+
+The atlas only maps the land while you actually carry it: in your main hand, off hand or the Curios "atlas" slot.
+
+Features:
+ - Biome tiles in the classic parchment-and-ink style, with compatibility for many biome mods
+ - Villages, temples, mansions, fortresses and other structures drawn as tiles and markers once you have seen them
+ - Separate cave layer that is mapped while you are underground
+ - Dimension bookmarks, custom markers, map table for copying and merging atlases
+ - HUD minimap while the atlas is in the Curios slot (Curios is optional)
+ - Magic Atlas: combine with a Twilight Forest magic map to see its landmarks (Twilight Forest is optional)
+ - Scanning never loads chunks and runs off the main thread
+
+See CREDITS.md inside the jar for details.
+'''
+
+[[dependencies.${mod_id}]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "curios"
+mandatory = true
+versionRange = "${curios_version_range}"
+ordering = "AFTER"
+side = "BOTH"

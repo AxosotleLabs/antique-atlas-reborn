@@ -1,0 +1,64 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+out/
+classes/
+repo/
+
+# Stonecutter: сборки и кеши узлов, собранные jar-ы всех узлов
+versions/*/build/
+versions/*/.gradle/
+dist/
+
+# Запуск игры: у каждой версии своя папка (миры, логи, конфиги dev-клиента)
+run/
+run-*/
+runs/
+logs/
+
+# Кэш датагена (сам вывод src/generated/resources коммитится)
+src/generated/resources/.cache/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse / VS Code
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+*.launch
+workspace/
+
+# Падения JVM, логи, дампы
+hs_err_pid*.log
+replay_pid*.log
+*.log
+*.hprof
+
+# Локальные настройки и секреты
+local.properties
+.env
+*.env
+.fleet/
+*.swp
+*~
+
+# Исходники артов и генераторы текстур
+art-src/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Changelog ведётся отдельно
+CHANGELOG.md

@@ -1,0 +1,11 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"borderType": "inner",
+		"tags": [
+			"antique_atlas_reborn:shore_water"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:water"
+		]
+	}
+}

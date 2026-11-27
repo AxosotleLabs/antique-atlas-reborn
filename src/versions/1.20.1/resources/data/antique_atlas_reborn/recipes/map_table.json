@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:writable_book"
+    },
+    "M": {
+      "item": "minecraft:map"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "BM",
+    "WW",
+    "WW"
+  ],
+  "result": {
+    "item": "antique_atlas_reborn:map_table",
+    "count": 1
+  }
+}

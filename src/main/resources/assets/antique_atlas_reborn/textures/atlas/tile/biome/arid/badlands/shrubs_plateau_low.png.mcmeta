@@ -1,0 +1,5 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"parent": "antique_atlas_reborn:base/plateau_low"
+	}
+}

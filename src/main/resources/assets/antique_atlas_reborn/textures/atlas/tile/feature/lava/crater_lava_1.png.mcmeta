@@ -1,0 +1,11 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:lava"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:lava",
+			"#antique_atlas_reborn:shore_lava"
+		]
+	}
+}

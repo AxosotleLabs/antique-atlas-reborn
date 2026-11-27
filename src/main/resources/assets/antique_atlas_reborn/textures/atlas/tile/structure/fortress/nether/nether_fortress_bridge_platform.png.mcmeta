@@ -1,0 +1,20 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:lava",
+			"antique_atlas_reborn:large_structures",
+			"antique_atlas_reborn:nether_fortress",
+			"antique_atlas_reborn:nether_fortress_bridge_accessible"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:nether_fortress_bridge_crossings",
+			"#antique_atlas_reborn:nether_fortress_bridge_accessible"
+		],
+		"tilesToVertical": [
+			"#antique_atlas_reborn:nether_fortress_bridge_vertical"
+		],
+		"tilesToHorizontal": [
+			"#antique_atlas_reborn:nether_fortress_bridge_horizontal"
+		]
+	}
+}

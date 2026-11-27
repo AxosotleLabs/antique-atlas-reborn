@@ -1,0 +1,7 @@
+{
+	"textures": {
+		"valley": "antique_atlas_reborn:biome/woodland/jungle/bamboo/grass_bamboo",
+		"high": "antique_atlas_reborn:biome/woodland/jungle/bamboo/grass_bamboo_hills_low",
+		"peak": "antique_atlas_reborn:biome/woodland/jungle/bamboo/grass_bamboo_hills"
+	}
+}

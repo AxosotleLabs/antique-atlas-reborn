@@ -1,0 +1,14 @@
+{
+	"antique_atlas_reborn:tiling": {
+		"tags": [
+			"antique_atlas_reborn:small_land_structures",
+			"antique_atlas_reborn:village_path",
+			"antique_atlas_reborn:village_path_horizontal"
+		],
+		"tilesTo": [
+			"#antique_atlas_reborn:village_path_horizontal",
+			"#antique_atlas_reborn:village_path_crossroads",
+			"#antique_atlas_reborn:village_path_accessible"
+		]
+	}
+}
